@@ -202,10 +202,7 @@ export default function Home() {
           navbar/sidebar/footer). Mismo tratamiento editorial que el banner
           "Colección 2026" de más abajo. */}
       <section className="home-hero">
-        {/* Fondo: la misma foto, desenfocada y oscurecida, en cover — rellena
-            los bordes sin recortar la foto nítida de encima. La foto es
-            retrato (1080x1351) y el hero es mucho más ancho que alto, así
-            que "cover" a secas cortaba cara y piernas de forma agresiva. */}
+
         <div
           className="home-hero-fondo"
           style={{ backgroundImage: "url(/modelo_home.jpg)" }}

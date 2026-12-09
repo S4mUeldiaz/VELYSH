@@ -17,7 +17,7 @@ const router = Router()
 
 /**
  * @swagger
- * /api/movimientos-inventario:
+ * /api/movimiento-inventario:
  *   get:
  *     summary: Obtener movimientos de inventario
  *     tags: [Movimientos de inventario]
@@ -31,7 +31,7 @@ router.get('/', obtenerMovimientos)
 
 /**
  * @swagger
- * /api/movimientos-inventario/stock/{id_stock}:
+ * /api/movimiento-inventario/stock/{id_stock}:
  *   get:
  *     summary: Obtener movimientos por stock
  *     tags: [Movimientos de inventario]
@@ -52,7 +52,7 @@ router.get('/stock/:id_stock', obtenerMovimientosPorStock)
 
 /**
  * @swagger
- * /api/movimientos-inventario:
+ * /api/movimiento-inventario:
  *   post:
  *     summary: Crear un movimiento de inventario
  *     tags: [Movimientos de inventario]

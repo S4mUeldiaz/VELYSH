@@ -23,12 +23,12 @@ export async function registrar(datos) {
 }
 
 export async function logout() {
-  await api.post('/auth/logout')      // ahora es async: invalida la cookie en el servidor
+  await api.post('/auth/logout')
   sessionStorage.removeItem('usuario')
 }
 
 export async function getSesion() {
-  const { data } = await api.get('/auth/yo')   // rehidrata la sesión tras recargar
+  const { data } = await api.get('/auth/yo') 
   const usuario = {
     ...data.usuario,
     nombre_rol: data.usuario.roles?.nombre_rol ?? ''
