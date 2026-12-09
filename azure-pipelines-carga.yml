@@ -1,5 +1,12 @@
-# Prueba de carga con k6 (RNF 01). Se lanza a mano: Pipelines > este pipeline > Run pipeline.
-# Primero ejecuta el perfil "humo" (5 usuarios, ~35 s) y, si todo responde, el perfil "carga50".
+# Pruebas de carga y de estrés con k6. Se lanzan a mano: Pipelines > este pipeline > Run pipeline.
+#
+# Perfiles (en orden recomendado):
+#   humo         5 usuarios, ~35 s       (script k6-consultas.js)  comprobar que todo responde
+#   carga50      50 usuarios, ~4 min     (script k6-consultas.js)  cumplimiento del RNF 01
+#   estres-humo  5 usuarios, ~35 s       (script k6-estres.js)     ensayo del script de estrés
+#   estres       escalones hasta el límite, ~15 min (k6-estres.js) ¿cuántos usuarios aguanta y cómo se rompe?
+#   pico         salto brusco 20 -> 300 usuarios, ~5 min           ¿aguanta un golpe repentino y se recupera?
+#   resistencia  40 usuarios durante 20 min, ~22 min               ¿se degrada con el tiempo?
 trigger: none
 pr: none
 
@@ -14,6 +21,14 @@ parameters:
     values:
       - humo
       - carga50
+      - estres-humo
+      - estres
+      - pico
+      - resistencia
+  - name: niveles
+    displayName: Escalones de usuarios (solo perfil estres, separados por comas)
+    type: string
+    default: '50,100,150,200,300,400,500'
   - name: baseUrl
     displayName: URL a probar
     type: string
@@ -22,29 +37,41 @@ parameters:
 variables:
   k6Version: v1.4.0
 
-steps:
-  - checkout: self
+jobs:
+  - job: k6
+    displayName: Ejecutar k6
+    timeoutInMinutes: 60
+    steps:
+      - checkout: self
 
-  - script: |
-      curl -sSL "https://github.com/grafana/k6/releases/download/$(k6Version)/k6-$(k6Version)-linux-amd64.tar.gz" \
-        | tar xz --strip-components=1 -C "$(Agent.TempDirectory)"
-      "$(Agent.TempDirectory)/k6" version
-    displayName: Instalar k6 $(k6Version)
+      - script: |
+          curl -sSL "https://github.com/grafana/k6/releases/download/$(k6Version)/k6-$(k6Version)-linux-amd64.tar.gz" \
+            | tar xz --strip-components=1 -C "$(Agent.TempDirectory)"
+          "$(Agent.TempDirectory)/k6" version
+        displayName: Instalar k6 $(k6Version)
 
-  - script: |
-      mkdir -p resultados-k6
-      "$(Agent.TempDirectory)/k6" run \
-        --env BASE_URL="${{ parameters.baseUrl }}" \
-        --env PERFIL="${{ parameters.perfil }}" \
-        pruebas/carga/k6-consultas.js
-    displayName: Ejecutar prueba de carga (${{ parameters.perfil }})
-    env:
-      K6_NO_USAGE_REPORT: 'true'
+      - script: |
+          mkdir -p resultados-k6
+          echo "Inicio (UTC): $(date -u +'%Y-%m-%d %H:%M:%S')"
+          case "${{ parameters.perfil }}" in
+            humo|carga50) SCRIPT=pruebas/carga/k6-consultas.js; PERFIL="${{ parameters.perfil }}" ;;
+            estres-humo)  SCRIPT=pruebas/carga/k6-estres.js;    PERFIL=humo ;;
+            *)            SCRIPT=pruebas/carga/k6-estres.js;    PERFIL="${{ parameters.perfil }}" ;;
+          esac
+          "$(Agent.TempDirectory)/k6" run \
+            --env BASE_URL="${{ parameters.baseUrl }}" \
+            --env PERFIL="$PERFIL" \
+            --env NIVELES="${{ parameters.niveles }}" \
+            "$SCRIPT"
+          echo "Fin (UTC): $(date -u +'%Y-%m-%d %H:%M:%S')"
+        displayName: Ejecutar prueba (${{ parameters.perfil }})
+        env:
+          K6_NO_USAGE_REPORT: 'true'
 
-  - task: PublishPipelineArtifact@1
-    displayName: Publicar reporte (reporte.html y resumen.json)
-    condition: always()
-    inputs:
-      targetPath: resultados-k6
-      artifact: resultados-k6
-      publishLocation: pipeline
+      - task: PublishPipelineArtifact@1
+        displayName: Publicar reporte (reporte.html y resumen.json)
+        condition: always()
+        inputs:
+          targetPath: resultados-k6
+          artifact: resultados-k6
+          publishLocation: pipeline
