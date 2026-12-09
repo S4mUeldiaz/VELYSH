@@ -10,10 +10,13 @@ const options = {
       description: 'Documentación de la API REST del proyecto VELYSH',
     },
 
+    // URL relativa: Swagger UI llama al mismo dominio desde el que se abrió
+    // (localhost:3001 en desarrollo, la URL de Azure en producción), así no hay
+    // CORS ni llamadas a un localhost equivocado.
     servers: [
       {
-        url: 'http://localhost:3001',
-        description: 'Servidor local',
+        url: '/',
+        description: 'Servidor actual',
       },
     ],
 
@@ -26,6 +29,10 @@ const options = {
         },
       },
     },
+
+    // Seguridad global: el token de "Authorize" se envía en TODAS las
+    // peticiones, no solo en las rutas que declaran `security` una por una.
+    security: [{ bearerAuth: [] }],
   },
 
   apis: ['./src/routes/*.js'],

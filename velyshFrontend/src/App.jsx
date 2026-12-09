@@ -24,11 +24,17 @@ import Devoluciones from './components/admin/Devoluciones.jsx'
 import Comprobante from './components/cliente/Comprobante.jsx'
 import { getUsuarioActual, getSesion } from "./Api/api.js"
 
-function RutaProtegida({ children }) {
+// roles: lista opcional de roles permitidos. Sin ella basta con tener sesión.
+// Con ella, un usuario con otro rol se redirige a su página de inicio.
+function RutaProtegida({ children, roles }) {
   const usuario = getUsuarioActual();
   if (!usuario) return <Navigate to="/login" replace />;
 
   const esAdmin = usuario.nombre_rol === "admin";
+
+  if (roles && !roles.includes(usuario.nombre_rol)) {
+    return <Navigate to="/home" replace />;
+  }
 
   const navbar = esAdmin
     ? <NavbarAdmin usuario={usuario} />
@@ -108,13 +114,13 @@ function App() {
         <Route path="/comprobante" element={<RutaProtegida><Comprobante /></RutaProtegida>} />
 
         {/* Rutas admin: TODAS protegidas*/}
-        <Route path="/admin/inventario"   element={<RutaProtegida><Inventario /></RutaProtegida>} />
-        <Route path="/admin/pedidos"      element={<RutaProtegida><Pedidos /></RutaProtegida>} />
-        <Route path="/admin/dashboard"    element={<RutaProtegida><Dashboard /></RutaProtegida>} />
-        <Route path="/admin/productos"    element={<RutaProtegida><ProductosAdmin /></RutaProtegida>} />
-        <Route path="/admin/usuarios"     element={<RutaProtegida><Usuarios /></RutaProtegida>} />
-        <Route path="/admin/reportes"     element={<RutaProtegida><Reportes /></RutaProtegida>} />
-        <Route path="/admin/devoluciones" element={<RutaProtegida><Devoluciones /></RutaProtegida>} />
+        <Route path="/admin/inventario"   element={<RutaProtegida roles={["admin"]}><Inventario /></RutaProtegida>} />
+        <Route path="/admin/pedidos"      element={<RutaProtegida roles={["admin"]}><Pedidos /></RutaProtegida>} />
+        <Route path="/admin/dashboard"    element={<RutaProtegida roles={["admin"]}><Dashboard /></RutaProtegida>} />
+        <Route path="/admin/productos"    element={<RutaProtegida roles={["admin"]}><ProductosAdmin /></RutaProtegida>} />
+        <Route path="/admin/usuarios"     element={<RutaProtegida roles={["admin"]}><Usuarios /></RutaProtegida>} />
+        <Route path="/admin/reportes"     element={<RutaProtegida roles={["admin"]}><Reportes /></RutaProtegida>} />
+        <Route path="/admin/devoluciones" element={<RutaProtegida roles={["admin"]}><Devoluciones /></RutaProtegida>} />
 
         <Route path="*" element={<h1>Página no encontrada</h1>} />
       </Routes>
