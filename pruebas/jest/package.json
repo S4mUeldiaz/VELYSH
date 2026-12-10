@@ -1,0 +1,28 @@
+{
+  "name": "velysh-pruebas-jest",
+  "private": true,
+  "description": "Pruebas unitarias, de integración y funcionales de VELYSH (Jest + Supertest). No modifica el código de velyshBackend ni de velyshFrontend.",
+  "scripts": {
+    "test": "jest",
+    "test:unitarias": "jest --selectProjects unitarias-backend unitarias-frontend",
+    "test:integracion": "jest --selectProjects integracion",
+    "test:funcionales": "jest --selectProjects funcionales"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@babel/preset-react": "^7.29.17",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "babel-jest": "^29.7.0",
+    "dotenv": "^18.0.10",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jest-html-reporters": "^4.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "supertest": "^7.3.2"
+  }
+}

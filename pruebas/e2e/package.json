@@ -1,0 +1,17 @@
+{
+  "name": "velysh-pruebas-cypress",
+  "private": true,
+  "description": "Pruebas de sistema y aceptación de VELYSH con Cypress. No modifica el código de velyshFrontend.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:sistema": "cypress run --spec \"cypress/e2e/sistema/**/*.cy.js\"",
+    "cy:run:aceptacion": "cypress run --spec \"cypress/e2e/aceptacion/**/*.cy.js\""
+  },
+  "devDependencies": {
+    "cypress": "^15.21.2",
+    "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}
