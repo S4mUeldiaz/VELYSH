@@ -1,0 +1,162 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-10T07:06:39.788Z",
+    "end": "2026-12-10T07:06:46.795Z",
+    "duration": 7007,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3b307832-a2fe-4264-a9d4-05790963f802",
+      "title": "",
+      "fullFile": "cypress\\e2e\\sistema\\autenticacion.cy.js",
+      "file": "cypress\\e2e\\sistema\\autenticacion.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b0334112-e99b-46f5-ad55-1295e65d4651",
+          "title": "Nivel 4: Sistema – Autenticación y rutas protegidas",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "ST-01 (CP-RF03-10) Un administrador inicia sesión y llega al panel",
+              "fullTitle": "Nivel 4: Sistema – Autenticación y rutas protegidas ST-01 (CP-RF03-10) Un administrador inicia sesión y llega al panel",
+              "timedOut": null,
+              "duration": 2877,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.iniciarSesion('admin');\ncy.url().should('include', '/admin/dashboard');\ncy.get('.navbar-admin-logout').should('be.visible');",
+              "err": {},
+              "uuid": "0c64e84e-637a-4055-a6d7-9ea054cfc3be",
+              "parentUUID": "b0334112-e99b-46f5-ad55-1295e65d4651",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "ST-02 (CP-RF03-10) Un cliente inicia sesión y llega al inicio de la tienda",
+              "fullTitle": "Nivel 4: Sistema – Autenticación y rutas protegidas ST-02 (CP-RF03-10) Un cliente inicia sesión y llega al inicio de la tienda",
+              "timedOut": null,
+              "duration": 1982,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.iniciarSesion('cliente');\ncy.url().should('include', '/home');\ncy.get('.navbar-admin-logout').should('not.exist');",
+              "err": {},
+              "uuid": "114261f0-8ef5-4152-82e0-d9fc7c8c1aea",
+              "parentUUID": "b0334112-e99b-46f5-ad55-1295e65d4651",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "ST-03 (RF03) Con una contraseña incorrecta se muestra el error y no entra",
+              "fullTitle": "Nivel 4: Sistema – Autenticación y rutas protegidas ST-03 (RF03) Con una contraseña incorrecta se muestra el error y no entra",
+              "timedOut": null,
+              "duration": 1670,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/login');\ncy.get('#correo').type(Cypress.env('CLIENTE_CORREO'));\ncy.get('#password').type('ContraseñaIncorrecta999');\ncy.get('button[type=\"submit\"]').click();\ncy.get('.login-error').should('be.visible').and('contain', 'Credenciales incorrectas');\ncy.url().should('include', '/login');",
+              "err": {},
+              "uuid": "2272548e-24c2-478c-875b-3970287dcbd9",
+              "parentUUID": "b0334112-e99b-46f5-ad55-1295e65d4651",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "ST-04 (RF08) Un visitante sin sesión que abre /admin/productos es enviado al login",
+              "fullTitle": "Nivel 4: Sistema – Autenticación y rutas protegidas ST-04 (RF08) Un visitante sin sesión que abre /admin/productos es enviado al login",
+              "timedOut": null,
+              "duration": 361,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/admin/productos');\ncy.url().should('include', '/login');",
+              "err": {},
+              "uuid": "98208989-5187-455c-9af1-d17ffeb8774b",
+              "parentUUID": "b0334112-e99b-46f5-ad55-1295e65d4651",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "0c64e84e-637a-4055-a6d7-9ea054cfc3be",
+            "114261f0-8ef5-4152-82e0-d9fc7c8c1aea",
+            "2272548e-24c2-478c-875b-3970287dcbd9",
+            "98208989-5187-455c-9af1-d17ffeb8774b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 6890,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "C:\\Users\\Usuario\\Desktop\\VELYSH\\pruebas\\reportes\\cypress\\json",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

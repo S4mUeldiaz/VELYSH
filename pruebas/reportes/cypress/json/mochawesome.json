@@ -1,0 +1,181 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-10T07:06:25.545Z",
+    "end": "2026-12-10T07:06:36.731Z",
+    "duration": 11186,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "7babaaba-6933-485e-bf08-d00e2fff1e46",
+      "title": "",
+      "fullFile": "cypress\\e2e\\aceptacion\\criterios.cy.js",
+      "file": "cypress\\e2e\\aceptacion\\criterios.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8c5c1ef6-1048-4fa4-8756-e28930bf6279",
+          "title": "Nivel 5: Aceptación – Criterios de las historias de usuario",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "AT-01 (CP-RF08-14) Un cliente que escribe /admin/dashboard no ve el panel de administrador",
+              "fullTitle": "Nivel 5: Aceptación – Criterios de las historias de usuario AT-01 (CP-RF08-14) Un cliente que escribe /admin/dashboard no ve el panel de administrador",
+              "timedOut": null,
+              "duration": 4370,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.iniciarSesion('cliente');\ncy.url().should('include', '/home');\ncy.visit('/admin/dashboard');\ncy.url().should('include', '/home');\ncy.get('.navbar-admin-logout').should('not.exist');",
+              "err": {},
+              "uuid": "4a3c8ad5-9d6e-49b5-9e95-9cfb227e58ec",
+              "parentUUID": "8c5c1ef6-1048-4fa4-8756-e28930bf6279",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-02 (CP-RF14.4-01) El subtotal del carrito es la suma exacta: 2 × 100.000 + 1 × 80.000 = 280.000",
+              "fullTitle": "Nivel 5: Aceptación – Criterios de las historias de usuario AT-02 (CP-RF14.4-01) El subtotal del carrito es la suma exacta: 2 × 100.000 + 1 × 80.000 = 280.000",
+              "timedOut": null,
+              "duration": 466,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/carrito', {\n  onBeforeLoad(win) {\n    win.sessionStorage.setItem('carrito', JSON.stringify(CARRITO));\n  }\n});\ncy.get('.carrito-item').should('have.length', 2);\ncy.get('.carrito-resumen-row').first().should('contain', '2 producto(s)');\ncy.get('.carrito-total span').last().invoke('text').then(t => expect(soloNumeros(t)).to.eq('280000'));",
+              "err": {},
+              "uuid": "0c803599-d48c-4267-a93a-8f6405563c61",
+              "parentUUID": "8c5c1ef6-1048-4fa4-8756-e28930bf6279",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-03 (RF15) Un visitante con productos en el carrito debe iniciar sesión o registrarse para comprar",
+              "fullTitle": "Nivel 5: Aceptación – Criterios de las historias de usuario AT-03 (RF15) Un visitante con productos en el carrito debe iniciar sesión o registrarse para comprar",
+              "timedOut": null,
+              "duration": 418,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/carrito', {\n  onBeforeLoad(win) {\n    win.sessionStorage.setItem('carrito', JSON.stringify(CARRITO));\n  }\n});\ncy.get('.carrito-cta-invitado').should('be.visible').and('contain', 'Inicia sesión o regístrate para continuar');\ncy.get('.carrito-btn-login').should('have.attr', 'href', '/login');\ncy.get('.carrito-btn-registro').should('have.attr', 'href', '/register');",
+              "err": {},
+              "uuid": "eae58fab-3711-46b2-9e68-3c4e874ab6f0",
+              "parentUUID": "8c5c1ef6-1048-4fa4-8756-e28930bf6279",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-04 (RF03) La sesión del administrador se mantiene al recargar la página",
+              "fullTitle": "Nivel 5: Aceptación – Criterios de las historias de usuario AT-04 (RF03) La sesión del administrador se mantiene al recargar la página",
+              "timedOut": null,
+              "duration": 3219,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.iniciarSesion('admin');\ncy.url().should('include', '/admin/dashboard');\ncy.visit('/admin/productos');\ncy.contains('h1', 'PRODUCTOS').should('be.visible');\ncy.reload();\ncy.url().should('include', '/admin/productos');\ncy.contains('h1', 'PRODUCTOS').should('be.visible');",
+              "err": {},
+              "uuid": "7c045464-c6e1-43ef-a2b7-761aaae4c310",
+              "parentUUID": "8c5c1ef6-1048-4fa4-8756-e28930bf6279",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-05 (CP-RF05-04) Al cerrar sesión, el panel de administrador deja de estar disponible",
+              "fullTitle": "Nivel 5: Aceptación – Criterios de las historias de usuario AT-05 (CP-RF05-04) Al cerrar sesión, el panel de administrador deja de estar disponible",
+              "timedOut": null,
+              "duration": 2541,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', '**/auth/logout').as('logout');\ncy.iniciarSesion('admin');\ncy.url().should('include', '/admin/dashboard');\ncy.get('.navbar-admin-logout').click();\ncy.wait('@logout').its('response.statusCode').should('eq', 200);\ncy.url().should('include', '/login');\ncy.visit('/admin/dashboard');\ncy.url().should('include', '/login');\ncy.window().then(win => expect(win.sessionStorage.getItem('usuario')).to.be.null);",
+              "err": {},
+              "uuid": "dcee3f28-a30a-491a-839f-af41c43dfae3",
+              "parentUUID": "8c5c1ef6-1048-4fa4-8756-e28930bf6279",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "4a3c8ad5-9d6e-49b5-9e95-9cfb227e58ec",
+            "0c803599-d48c-4267-a93a-8f6405563c61",
+            "eae58fab-3711-46b2-9e68-3c4e874ab6f0",
+            "7c045464-c6e1-43ef-a2b7-761aaae4c310",
+            "dcee3f28-a30a-491a-839f-af41c43dfae3"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11014,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "C:\\Users\\Usuario\\Desktop\\VELYSH\\pruebas\\reportes\\cypress\\json",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
